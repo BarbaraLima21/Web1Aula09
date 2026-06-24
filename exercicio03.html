@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculadora</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 90vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+        .calculadora {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            text-align: center;
+        }
+        #visor {
+            width: 200px;
+            height: 40px;
+            font-size: 20px;
+            text-align: right;
+            margin-bottom: 15px;
+            padding: 5px;
+            border: 1px solid #aaa;
+            border-radius: 4px;
+        }
+        .linha {
+            margin-bottom: 8px;
+        }
+        button {
+            width: 45px;
+            height: 45px;
+            font-size: 18px;
+            cursor: pointer;
+            margin: 2px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+        }
+        button:hover {
+            background-color: #e9e9e9;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculadora">
+        <input type="text" id="visor" readonly>
+        
+        <div class="linha">
+            <button onclick="digitar('7')">7</button>
+            <button onclick="digitar('8')">8</button>
+            <button onclick="digitar('9')">9</button>
+            <button onclick="digitar('/')">/</button>
+        </div>
+        <div class="linha">
+            <button onclick="digitar('4')">4</button>
+            <button onclick="digitar('5')">5</button>
+            <button onclick="digitar('6')">6</button>
+            <button onclick="digitar('*')">x</button>
+        </div>
+        <div class="linha">
+            <button onclick="digitar('1')">1</button>
+            <button onclick="digitar('2')">2</button>
+            <button onclick="digitar('3')">3</button>
+            <button onclick="digitar('-')">-</button>
+        </div>
+        <div class="linha">
+            <button onclick="limpar()">C</button>
+            <button onclick="digitar('0')">0</button>
+            <button onclick="calcular()">=</button>
+            <button onclick="digitar('+')">+</button>
+        </div>
+    </div>
+
+    <script>
+        function digitar(valor) {
+            document.getElementById('visor').value += valor;
+        }
+
+        function limpar() {
+            document.getElementById('visor').value = "";
+        }
+
+        function calcular() {
+            let campoVisor = document.getElementById('visor');
+            try {
+                campoVisor.value = eval(campoVisor.value);
+            } catch (erro) {
+                campoVisor.value = "Erro";
+            }
+        }
+    </script>
+</body>
+</html>
